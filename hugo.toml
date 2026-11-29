@@ -42,14 +42,13 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   label = "Read the documentation →"
 
 # One card per repository of the organisation (the `ci` workflow fails if one is
-# missing from the page). No repository has a release yet: the library is at the
-# design stage, so the label says so instead of a tag.
+# missing from the page). Only hamadryad has a release (v0.1.0, the pflag layer).
 [[params.repos]]
   name   = "hamadryad"
-  status = "design"
-  label  = "status: design"
+  status = "active"
+  label  = "v0.1.0"
   url    = "https://github.com/go-hamadryad/hamadryad"
-  blurb  = "The library: a drop-in substitute for spf13/cobra whose command tree is built at compile time. No code yet."
+  blurb  = "The library: v0.1.0 ships pflag, a port of spf13/pflag v1.1.0; the cobra core is next."
 [[params.repos]]
   name   = "docs"
   status = "active"
