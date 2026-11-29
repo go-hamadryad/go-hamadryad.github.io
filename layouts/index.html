@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Site.Title }} — a cobra whose command tree is built at compile time</title>
+<meta name="description" content="go-hamadryad — hamadryad, a planned drop-in, API-compatible substitute for spf13/cobra whose command tree is pre-built at compile time into static tables, so start-up builds nothing. Status: design.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+{{/* ⛔ This meta is what the deploy VERIFIES: it fetches the live URL and
+     fails unless the generator is Hugo, so a Pages source left on a branch
+     (Jekyll rendering README.md) cannot pass for this site. */}}
+{{ hugo.Generator }}
+{{ partial "styles.html" . }}
+</head>
+<body class="lm">
+  <header class="nav"><div class="wrap">
+    <a class="brand" href="/"><img class="glyph" src="/img/logo.svg" width="32" height="32" alt="go-hamadryad logo"> go-hamadryad</a>
+    <nav><a href="#name">The name</a><a href="#why">Why</a><a href="#repos">Repositories</a><a href="https://go-hamadryad.github.io/docs/">Docs</a></nav>
+    {{ partial "theme-toggle.html" . }}
+  </div></header>
+  {{ partial "fork-ribbon.html" "https://github.com/go-hamadryad" }}
+
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1 class="head">A cobra whose command tree<br><span class="accent">is born with the binary.</span></h1>
+      <p class="sub"><b>hamadryad</b> is planned as a drop-in, API-compatible substitute for <b>spf13/cobra</b>: your <code>RootCmd()</code>, <code>AddCommand</code>, flags and tests stay as they are, and the command tree (commands, flags, defaults, help, usage and completion text) is built at <b>compile time</b> into static tables, so start-up builds nothing. Building at run time remains only as the fallback for what cannot be built ahead.</p>
+      {{ partial "cta.html" . }}
+      <div class="trust"><span><b>Status: design.</b> No library code yet</span><span><b>{{ len .Site.Params.repos }}</b> repositories</span></div>
+    </div>
+    <div class="term">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">the intent</span></div>
+<pre><span class="c-com"># the idea, not a feature: only the module changes</span>
+<span class="c-key">require</span> github.com/spf13/cobra v1.10.2
+
+<span class="c-com"># becomes, with no change to your Go code,</span>
+<span class="c-key">replace</span> github.com/spf13/cobra =&gt;
+    github.com/go-hamadryad/hamadryad <span class="c-com">(not published yet)</span></pre>
+    </div>
+  </div></div>
+
+  <div class="strip"><div class="wrap">
+    <span class="lead-line">One organisation, <b>{{ len .Site.Params.repos }}</b> repositories</span>
+    <div class="mods">{{ range .Site.Params.repos }}<a href="#repos">{{ .name }}</a>{{ end }}</div>
+  </div></div>
+
+  <section id="name"><div class="wrap">
+    <span class="eyebrow">The name</span>
+    <h2>Two meanings, <i>one</i> hamadryad.</h2>
+    <p class="lead">Both are on record; the sources are named below each.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🐍</div><h3>The snake that eats snakes</h3><p>The hamadryad is the king cobra, <i>Ophiophagus hannah</i>. The genus name comes from the Greek for &ldquo;snake-eating&rdquo;, and the species is recorded preying on other snakes. A relative of cobra that takes its place and does better. Source: <a href="https://reptile-database.reptarium.cz/species?genus=Ophiophagus&amp;species=hannah">The Reptile Database, <i>Ophiophagus hannah</i> (Cantor, 1836)</a>.</p></div>
+      <div class="card"><div class="ico">🌳</div><h3>The nymph bound to one tree</h3><p>In Greek myth a hamadryad is a nymph whose life is bound to a single tree. The Homeric Hymn to Aphrodite has the trees spring up with the nymphs at their birth, and the life of the nymph and of the tree leave the light of the sun together. Here the command tree is born with the binary, at compile time. Sources: <a href="https://en.wikipedia.org/wiki/Dryad">Wikipedia, Dryad</a>; <a href="https://www.theoi.com/Text/HomericHymns3.html">Homeric Hymn 5, trans. Evelyn-White (Theoi)</a>.</p></div>
+    </div>
+  </div></section>
+
+  <section id="why"><div class="wrap">
+    <span class="eyebrow">Why</span>
+    <h2>Performance is a mantra; cobra is good.</h2>
+    <p class="lead">Cobra is functionally great. If we can do better on performance while keeping its expression language and its description structures, it is worth doing.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">⏱</div><h3>290 to 300 µs</h3><p>In a measurement of <a href="https://github.com/go-binfmt/fwimg/pull/41">go-binfmt/fwimg pull request 41</a> (CI run 46268832402, one core, medians of 400 rounds, two runs), the command line of fwimg costs 290 / 300 µs above a bare cobra root, with no I/O. The whole conversion of a 1 KiB file costs 70 µs.</p></div>
+      <div class="card"><div class="ico">❓</div><h3>What is not known yet</h3><p>That study could not say how much of the 290 to 300 µs is flag and command construction and how much is the size of the binary. That is the one lead left, and the first thing to measure here.</p></div>
+      <div class="card"><div class="ico">🔁</div><h3>Run a lot, start a lot</h3><p>The fleet's own tools are many cobra commands, started many times a day: a start-up cost is paid every time.</p></div>
+    </div>
+  </div></section>
+
+  <section id="repos"><div class="wrap">
+    <span class="eyebrow">The organisation</span>
+    <h2>Repositories</h2>
+    <div class="grid">
+      {{ range .Site.Params.repos }}
+      <article class="card">
+        <h3><a href="{{ .url }}">{{ .name }}</a> <span class="tag {{ .status }}">{{ if .label }}{{ .label }}{{ else }}{{ .status }}{{ end }}</span></h3>
+        <p>{{ .blurb | markdownify }}</p>
+      </article>
+      {{ end }}
+    </div>
+  </div></section>
+
+  <section id="eco" style="padding-top:6px"><div class="wrap">
+    <div class="band">
+      <h2>Status: design.</h2>
+      <p>A design study of the library is under way; nothing described above exists as code yet.</p>
+      <a class="btn btn-ghost" href="https://github.com/go-hamadryad">{{ partial "icons/github.html" . }}The organisation on GitHub →</a>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap"><span>© the go-hamadryad authors</span>{{ if not (partial "mantra-on.html" .) }}{{ if not (partial "mantra-on.html" $) }}<span>Pure Go</span>{{ end }}{{ end }}{{ partial "kit-version.html" . }}</div></footer>
+</body>
+</html>
