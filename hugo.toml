@@ -42,13 +42,13 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   label = "Read the documentation →"
 
 # One card per repository of the organisation (the `ci` workflow fails if one is
-# missing from the page). Only hamadryad has a release (v0.2.0, pflag and a first cobra core).
+# missing from the page). Only hamadryad has a release (v0.3.0, pflag, a cobra port and hamadryad gen).
 [[params.repos]]
   name   = "hamadryad"
   status = "active"
-  label  = "v0.2.0"
+  label  = "v0.3.0"
   url    = "https://github.com/go-hamadryad/hamadryad"
-  blurb  = "The library: v0.2.0 ships pflag and a first cobra core, a port of spf13/cobra v1.10.2 tested against upstream."
+  blurb  = "The library: pflag and a cobra port, plus hamadryad gen, which pre-builds help and usage text (lz4c --help about 40 µs faster)."
 [[params.repos]]
   name   = "docs"
   status = "active"
