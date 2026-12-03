@@ -42,13 +42,13 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   label = "Read the documentation →"
 
 # One card per repository of the organisation (the `ci` workflow fails if one is
-# missing from the page). Only hamadryad has a release (v0.5.1, pflag, a cobra port and hamadryad gen).
+# missing from the page). Only hamadryad has a release (v0.6.0, pflag, a cobra port and hamadryad gen).
 [[params.repos]]
   name   = "hamadryad"
   status = "active"
-  label  = "v0.5.1"
+  label  = "v0.6.0"
   url    = "https://github.com/go-hamadryad/hamadryad"
-  blurb  = "The library: pflag and a cobra port, plus hamadryad gen, which pre-builds help and usage text (lz4c --help about 40 µs faster); v0.5.1: a hook starts with 46 allocations, not upstream's 125."
+  blurb  = "The library: pflag and a cobra port, plus hamadryad gen, which pre-builds help and usage text (lz4c --help about 40 µs faster); v0.6.0: a hook starts with 46 allocations, not upstream's 125."
 [[params.repos]]
   name   = "docs"
   status = "active"
