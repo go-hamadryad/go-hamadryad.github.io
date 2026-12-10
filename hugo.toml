@@ -48,7 +48,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   status = "active"
   label  = "v0.16.3"
   url    = "https://go-hamadryad.github.io/docs/latest/changelog/"
-  blurb  = "The library: pflag, a cobra port and gen; a hook starts with 46 allocations (not a time) against upstream's 125. What changed since v0.7.0: see the docs."
+  blurb  = "The library: pflag, a cobra port and gen; 13 releases since v0.7.0 (shellwords, flagtypes, a safer gen). What changed: see the docs."
 [[params.repos]]
   name   = "docs"
   status = "active"
