@@ -42,13 +42,13 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   label = "Read the documentation →"
 
 # One card per repository of the organisation (the `ci` workflow fails if one is
-# missing from the page). Only hamadryad has a release (v0.19.0, pflag, a cobra port and hamadryad gen).
+# missing from the page). Only hamadryad has a release (v0.19.1, pflag, a cobra port and hamadryad gen).
 [[params.repos]]
   name   = "hamadryad"
   status = "active"
-  label  = "v0.19.0"
+  label  = "v0.19.1"
   url    = "https://go-hamadryad.github.io/docs/latest/changelog/"
-  blurb  = "The library: pflag, a cobra port and gen; 16 releases since v0.7.0 (shellwords, flagtypes, a safer gen, tables on by default, flag plans). v0.19.0: gen warns when the tables stay opt-in; rerun hamadryad gen. What changed: see the docs."
+  blurb  = "The library: pflag, a cobra port and gen; releases since v0.7.0 add shellwords, flagtypes, a safer gen, tables on by default and flag plans. v0.19.1: a flag shared by two flag sets keeps its own name in each; rerun hamadryad gen. What changed: see the docs."
 [[params.repos]]
   name   = "docs"
   status = "active"
